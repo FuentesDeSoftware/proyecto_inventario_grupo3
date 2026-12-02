@@ -69,6 +69,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? 'login') === '
         }
     }
 }
+
+/* ===== INICIO: Código hecho por Julio ===== */
+// Con sesión iniciada se entra directo al panel con menú lateral.
+if ($usuarioSesion !== null) {
+    header('Location: index.php');
+    exit;
+}
+/* ===== FIN: Código hecho por Julio ===== */
 ?>
 <!DOCTYPE html>
 <html lang="es">

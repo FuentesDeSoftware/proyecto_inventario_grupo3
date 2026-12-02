@@ -1,0 +1,41 @@
+/* ===== INICIO: Código hecho por Julio ===== */
+/* Complementos a Bootstrap para el panel con menú lateral */
+
+.menu-lateral {
+  width: 250px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .menu-lateral {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .menu-lateral {
+    width: 100%;
+  }
+}
+
+.tabla-catalogo td,
+.tabla-catalogo th {
+  white-space: nowrap;
+}
+
+.codigo-barras {
+  font-family: var(--bs-font-monospace);
+}
+
+.tarjeta-dato {
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.tarjeta-dato:hover {
+  border-color: var(--bs-primary) !important;
+  transform: translateY(-2px);
+}
+
+/* ===== FIN: Código hecho por Julio ===== */

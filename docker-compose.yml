@@ -1,0 +1,41 @@
+# ===== INICIO: Código hecho por Julio =====
+# Levantar:  docker compose up -d      (app en http://127.0.0.1:8000)
+# Apagar:    docker compose down       (los datos se conservan en el volumen)
+# Ojo: "docker compose down -v" SÍ borra la base de datos.
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: inventario-db
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - inventario_mysql_data:/var/lib/mysql
+      # Los .sql de esta carpeta solo se ejecutan cuando el volumen está vacío (primera vez).
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: docker/php
+    container_name: inventario-php
+    environment:
+      DB_HOST: db
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  inventario_mysql_data:
+    name: inventario_mysql_data
+# ===== FIN: Código hecho por Julio =====
