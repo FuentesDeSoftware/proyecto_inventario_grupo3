@@ -11,6 +11,7 @@ $opcionesMenu = [
     'existencias' => ['Existencias', 'existencias.php', 'bi-clipboard-data'],
     'ventas'      => ['Ventas', 'ventas.php', 'bi-cart'],
     'salidas'     => ['Salidas', 'salidas.php', 'bi-box-arrow-up'],
+    'entradas' => ['Entradas', 'entradas.php', 'bi-box-arrow-in-down'],
 ];
 $flash = tomarFlash();
 $clasesAlerta = ['exito' => 'success', 'error' => 'danger'];
