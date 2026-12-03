@@ -1,3 +1,4 @@
+
 <?php
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
@@ -84,9 +85,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         $_SESSION['flash'] = [
-    'tipo' => 'success',
-    'texto' => 'Entrada registrada correctamente.'
-];
+            'tipo' => 'success',
+            'texto' => 'Entrada registrada correctamente.'
+        ];
 
         header('Location: entradas.php');
         exit;
@@ -99,7 +100,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Historial de entradas.
+// Historial de entradas con filtros.
+$busqueda = trim($_GET['q'] ?? '');
+$filtroTipo = $_GET['tipo'] ?? '';
+$desde = $_GET['desde'] ?? '';
+$hasta = $_GET['hasta'] ?? '';
+
+$condiciones = [];
+$parametros = [];
+
+// Buscar por ID, documento o proveedor.
+if ($busqueda !== '') {
+    $condiciones[] = "(
+        CAST(e.id AS CHAR) LIKE :q1
+        OR e.numero_documento LIKE :q2
+        OR p.nombre LIKE :q3
+    )";
+
+    $parametros['q1'] = '%' . $busqueda . '%';
+    $parametros['q2'] = '%' . $busqueda . '%';
+    $parametros['q3'] = '%' . $busqueda . '%';
+}
+
+// Filtrar por estado.
+if (in_array($filtroTipo, ['ACTIVA', 'ANULADA'], true)) {
+    $condiciones[] = 'e.estado = :tipo';
+    $parametros['tipo'] = $filtroTipo;
+}
+
+// Filtrar fecha inicial.
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $desde)) {
+    $condiciones[] = 'e.fecha >= :desde';
+    $parametros['desde'] = $desde . ' 00:00:00';
+}
+
+// Filtrar fecha final.
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $hasta)) {
+    $condiciones[] = 'e.fecha <= :hasta';
+    $parametros['hasta'] = $hasta . ' 23:59:59';
+}
+
+$where = $condiciones
+    ? 'WHERE ' . implode(' AND ', $condiciones)
+    : '';
+
 $sql = "
     SELECT
         e.id,
@@ -115,14 +159,17 @@ $sql = "
     INNER JOIN proveedores p ON p.id = e.proveedor_id
     INNER JOIN usuarios u ON u.id = e.usuario_id
     LEFT JOIN detalle_entradas de ON de.entrada_id = e.id
+    {$where}
     GROUP BY
         e.id, e.numero_documento, e.fecha,
         e.estado, p.nombre, u.nombre
-    ORDER BY e.id DESC
+    ORDER BY e.fecha DESC, e.id DESC
     LIMIT 200
 ";
 
-$entradas = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+$stmtHistorial = $pdo->prepare($sql);
+$stmtHistorial->execute($parametros);
+$entradas = $stmtHistorial->fetchAll(PDO::FETCH_ASSOC);
 
 require_once __DIR__ . '/../app/views/layout_inicio.php';
 ?>
@@ -151,7 +198,7 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
 
     <?php if (!empty($_SESSION['flash'])): ?>
         <div class="alert alert-success">
-            <?= e($_SESSION['flash']['mensaje']) ?>
+            <?= e($_SESSION['flash']['texto']) ?>
         </div>
         <?php unset($_SESSION['flash']); ?>
     <?php endif; ?>
@@ -338,51 +385,51 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
                     </button>
                 </div>
 
-<!-- Modal de confirmación de entrada -->
-<div class="modal fade" id="modal-confirmar-entrada" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+                <!-- Modal de confirmación de entrada -->
+                <div class="modal fade" id="modal-confirmar-entrada" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
 
-            <div class="modal-header bg-primary text-white">
-                <h5 class="modal-title">
-                    <i class="bi bi-box-arrow-in-down me-2"></i>
-                    Confirmar entrada
-                </h5>
-                <button type="button" class="btn-close btn-close-white"
-                        data-bs-dismiss="modal"></button>
-            </div>
+                            <div class="modal-header bg-primary text-white">
+                                <h5 class="modal-title">
+                                    <i class="bi bi-box-arrow-in-down me-2"></i>
+                                    Confirmar entrada
+                                </h5>
+                                <button type="button" class="btn-close btn-close-white"
+                                        data-bs-dismiss="modal"></button>
+                            </div>
 
-            <div class="modal-body">
-                <p>¿Estás seguro de registrar esta entrada?</p>
+                            <div class="modal-body">
+                                <p>¿Estás seguro de registrar esta entrada?</p>
 
-                <div class="alert alert-light border">
-                    <strong>Proveedor:</strong>
-                    <span id="confirmar-proveedor"></span>
-                    <hr>
-                    <strong>Productos:</strong>
-                    <span id="confirmar-cantidad"></span>
-                    <hr>
-                    <strong>Total:</strong>
-                    <span id="confirmar-total" class="fw-bold"></span>
+                                <div class="alert alert-light border">
+                                    <strong>Proveedor:</strong>
+                                    <span id="confirmar-proveedor"></span>
+                                    <hr>
+                                    <strong>Productos:</strong>
+                                    <span id="confirmar-cantidad"></span>
+                                    <hr>
+                                    <strong>Total:</strong>
+                                    <span id="confirmar-total" class="fw-bold"></span>
+                                </div>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">
+                                    Cancelar
+                                </button>
+
+                                <button type="button" class="btn btn-success"
+                                        id="btn-confirmar-entrada">
+                                    <i class="bi bi-check-lg me-1"></i>
+                                    Confirmar entrada
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                    Cancelar
-                </button>
-
-                <button type="button" class="btn btn-success"
-                        id="btn-confirmar-entrada">
-                    <i class="bi bi-check-lg me-1"></i>
-                    Confirmar entrada
-                </button>
-            </div>
-
-        </div>
-    </div>
-</div>
 
             </form>
 
@@ -390,7 +437,7 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
     </div>
 
     <!-- HISTORIAL -->
-    <div class="card shadow-sm">
+    <div class="card shadow-sm" id="historial">
 
         <div class="card-header">
             <strong>
@@ -400,6 +447,77 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
         </div>
 
         <div class="card-body">
+
+            <!-- FILTROS DEL HISTORIAL -->
+            <form
+                method="GET"
+                action="entradas.php#historial"
+                class="row g-2 align-items-end mb-3"
+            >
+
+                <div class="col-md-4">
+                    <label for="q" class="form-label">Buscar</label>
+                    <input
+                        type="text"
+                        name="q"
+                        id="q"
+                        class="form-control"
+                        placeholder="ID, documento o proveedor"
+                        value="<?= e($busqueda) ?>"
+                    >
+                </div>
+
+                <div class="col-md-2">
+                    <label for="tipo" class="form-label">Estado</label>
+                    <select name="tipo" id="tipo" class="form-select">
+                        <option value="">Todos</option>
+                        <option value="ACTIVA" <?= $filtroTipo === 'ACTIVA' ? 'selected' : '' ?>>
+                            Activas
+                        </option>
+                        <option value="ANULADA" <?= $filtroTipo === 'ANULADA' ? 'selected' : '' ?>>
+                            Anuladas
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label for="desde" class="form-label">Desde</label>
+                    <input
+                        type="date"
+                        name="desde"
+                        id="desde"
+                        class="form-control"
+                        value="<?= e($desde) ?>"
+                    >
+                </div>
+
+                <div class="col-md-2">
+                    <label for="hasta" class="form-label">Hasta</label>
+                    <input
+                        type="date"
+                        name="hasta"
+                        id="hasta"
+                        class="form-control"
+                        value="<?= e($hasta) ?>"
+                    >
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-funnel me-1"></i>
+                        Filtrar
+                    </button>
+
+                    <a
+                        href="entradas.php#historial"
+                        class="btn btn-outline-secondary"
+                        title="Limpiar filtros"
+                    >
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                </div>
+
+            </form>
 
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
@@ -415,14 +533,15 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
                             <th>Total</th>
                             <th>Estado</th>
                             <th>Usuario</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         <?php if (!$entradas): ?>
                             <tr>
-                                <td colspan="9" class="text-center text-muted">
-                                    Todavía no hay entradas registradas.
+                                <td colspan="10" class="text-center text-muted">
+                                    No se encontraron entradas con los filtros seleccionados.
                                 </td>
                             </tr>
                         <?php else: ?>
@@ -458,6 +577,33 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
                                     </td>
 
                                     <td><?= e($entrada['usuario']) ?></td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <a
+                                                href="ver_entrada.php?id=<?= (int)$entrada['id'] ?>"
+                                                class="btn btn-sm btn-outline-primary"
+                                                title="Ver detalles"
+                                            >
+                                                <i class="bi bi-eye"></i>
+                                                Ver
+                                            </a>
+
+                                            <?php if ($entrada['estado'] === 'ACTIVA'): ?>
+                                                <a
+                                                    href="editar_entrada.php?id=<?= (int)$entrada['id'] ?>"
+                                                    class="btn btn-sm btn-outline-warning"
+                                                    title="Editar entrada"
+                                                >
+                                                    <i class="bi bi-pencil-square"></i>
+                                                    Editar
+                                                </a>
+                                            <?php endif; ?>
+
+                                        </div>
+                                    </td>
+
                                 </tr>
                             <?php endforeach; ?>
 
@@ -475,4 +621,3 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
 <script src="assets/js/entradas.js"></script>
 
 <?php require_once __DIR__ . '/../app/views/layout_fin.php'; ?>
-//hecho por Gerson Montes
