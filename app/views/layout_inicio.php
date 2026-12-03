@@ -1,12 +1,16 @@
 <?php
 /* ===== INICIO: Código hecho por Julio ===== */
-// Variables esperadas: $tituloPagina, $paginaActiva ('inicio'|'categorias'|'proveedores'|'productos')
+// Variables esperadas: $tituloPagina, $paginaActiva ('inicio'|'categorias'|'proveedores'|'productos'|'existencias'|'salidas')
 $usuarioMenu = usuarioActual();
 $opcionesMenu = [
     'inicio'      => ['Inicio', 'index.php', 'bi-house'],
     'categorias'  => ['Categorías', 'categorias.php', 'bi-grid'],
     'proveedores' => ['Proveedores', 'proveedores.php', 'bi-truck'],
     'productos'   => ['Productos', 'productos.php', 'bi-box-seam'],
+    // Agregado por Jenisse: módulo de salidas y existencias
+    'existencias' => ['Existencias', 'existencias.php', 'bi-clipboard-data'],
+    'ventas'      => ['Ventas', 'ventas.php', 'bi-cart'],
+    'salidas'     => ['Salidas', 'salidas.php', 'bi-box-arrow-up'],
 ];
 $flash = tomarFlash();
 $clasesAlerta = ['exito' => 'success', 'error' => 'danger'];
