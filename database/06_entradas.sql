@@ -55,11 +55,11 @@ CREATE TABLE IF NOT EXISTS detalle_entradas (
     INDEX idx_detalle_entrada (entrada_id),
     INDEX idx_detalle_producto (producto_id),
 
-    CONSTRAINT fk_detalle_entrada
+    CONSTRAINT fk_detalle_entradas_entrada
         FOREIGN KEY (entrada_id)
         REFERENCES entradas(id),
 
-    CONSTRAINT fk_detalle_producto
+    CONSTRAINT fk_detalle_entradas_producto
         FOREIGN KEY (producto_id)
         REFERENCES productos(id)
 
@@ -118,7 +118,6 @@ CREATE TABLE IF NOT EXISTS movimientos (
 ALTER TABLE bitacora
 MODIFY COLUMN modulo
 ENUM('ventas', 'salidas', 'entradas') NOT NULL;
-
 
 -- =====================================================
 -- FIN DEL SCRIPT DEL MODULO DE ENTRADAS
