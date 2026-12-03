@@ -232,4 +232,3 @@ btnConfirmar.addEventListener('click', function () {
     validarFormulario();
 })();
 /* ===== FIN DEL MÓDULO DE ENTRADAS ===== */
-/*hecho por Gerson Montes*/
