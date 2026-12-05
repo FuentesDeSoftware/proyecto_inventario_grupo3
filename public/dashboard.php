@@ -84,9 +84,23 @@ $paginaActiva = 'dashboard';
 require __DIR__ . '/../app/views/layout_inicio.php';
 ?>
 
-<p class="text-secondary mb-4">
+<p class="text-secondary mb-3">
     Panel general de monitoreo en tiempo real — Bienvenido(a), <strong><?= e($usuario['nombre']) ?></strong>.
 </p>
+
+<!-- ===== INICIO: Conexión directa desde Dashboard hacia el Módulo de Reportes (reportes.php) — Lisy ===== -->
+<div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="reportes.php?tab=kardex" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-journal-text me-1"></i>Ver Kardex por Producto
+    </a>
+    <a href="reportes.php?tab=movimientos" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left-right me-1"></i>Reporte de Movimientos
+    </a>
+    <a href="reportes.php?tab=valorizacion" class="btn btn-outline-success btn-sm">
+        <i class="bi bi-cash-coin me-1"></i>Valorización de Inventario
+    </a>
+</div>
+<!-- ===== FIN: Conexión directa desde Dashboard hacia el Módulo de Reportes ===== -->
 
 <!-- FILA 1: TARJETAS DE KPIs FINANCIEROS Y OPERATIVOS -->
 <div class="row g-3 mb-4">

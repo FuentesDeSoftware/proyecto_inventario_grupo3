@@ -4,8 +4,9 @@
 $usuarioMenu = usuarioActual();
 $opcionesMenu = [
     'inicio'      => ['Inicio', 'index.php', 'bi-house'],
-    // Agregado por Lisy: módulo de Dashboard
-    'dashboard' => ['Dashboard', 'dashboard.php', 'bi-speedometer2'],
+    // Agregado por Lisy: módulo de Dashboard y Reportes
+    'dashboard'   => ['Dashboard', 'dashboard.php', 'bi-speedometer2'],
+    'reportes'    => ['Reportes', 'reportes.php', 'bi-file-earmark-bar-graph'],
     'categorias'  => ['Categorías', 'categorias.php', 'bi-grid'],
     'proveedores' => ['Proveedores', 'proveedores.php', 'bi-truck'],
     'productos'   => ['Productos', 'productos.php', 'bi-box-seam'],
