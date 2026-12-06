@@ -5,6 +5,7 @@ require_once __DIR__ . '/../app/core/Conexion.php';
 require_once __DIR__ . '/../app/core/Entradas.php';
 
 $usuario = requerirSesion();
+requerirPermisoEntradas();//nuevo agregado
 $pdo = Conexion::conectar();
 
 $tituloPagina = 'Editar entrada';
@@ -97,6 +98,7 @@ $detallesFormulario = array_map(
 
 // Procesar actualización.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    requerirPermisoEntradas();//<-- nuevo agregado
     try {
         validarCsrf();
 
