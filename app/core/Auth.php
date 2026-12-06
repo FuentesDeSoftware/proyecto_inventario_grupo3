@@ -44,6 +44,53 @@ function requerirAdmin(): void
         exit('Acceso denegado: solo el Administrador puede realizar esta acción.');
     }
 }
+/*hecho por Gerson*/
+// Identifica si el usuario tiene el rol Supervisor.
+function esSupervisor(): bool
+{
+    return (usuarioActual()['rol'] ?? '') === 'Supervisor';
+}
+
+// Impide que el Supervisor entre a módulos distintos del Dashboard.
+
+// Muestra una ventana de acceso restringido al Supervisor.
+function requerirNoSupervisor(): void
+{
+    if (esSupervisor()) {
+        http_response_code(403);
+
+        echo '<!DOCTYPE html>
+        <html lang="es">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Acceso restringido</title>
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        </head>
+        <body>
+            <script>
+                Swal.fire({
+                    icon: "warning",
+                    title: "Acceso restringido",
+                    text: "No tienes permiso para registrar o editar entradas.",
+                    confirmButtonText: "Entendido",
+                    confirmButtonColor: "#3085d6"
+                }).then(() => {
+                    const anterior = document.referrer;
+
+                    if (anterior && new URL(anterior).origin === location.origin) {
+                        location.href = anterior;
+                    } else {
+                        location.href = "dashboard.php";
+                    }
+                });
+            </script>
+        </body>
+        </html>';
+
+        exit;
+    }
+}/*hecho por Gerson*/
 
 function tokenCsrf(): string
 {
