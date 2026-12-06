@@ -111,6 +111,25 @@ function validarDatosEntrada(
         $productosRepetidos[$productoId] = true;
     }
 }
+/*Nuevo*/
+// Administrador y Despacho pueden registrar entradas.
+function puedeRegistrarEntradas(): bool
+{
+    return in_array(
+        usuarioActual()['rol'] ?? '',
+        ['Administrador', 'Despacho'],
+        true
+    );
+}
+
+// Impide registrar entradas a usuarios sin autorización.
+function requerirPermisoEntradas(): void
+{
+    if (!puedeRegistrarEntradas()) {
+        http_response_code(403);
+        exit('Acceso denegado: tu rol no puede registrar ni editar entradas.');
+    }
+}/*Nuevo*/
 
 /**
  * Registrar una entrada con varios productos.
