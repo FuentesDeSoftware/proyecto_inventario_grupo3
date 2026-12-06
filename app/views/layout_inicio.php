@@ -15,6 +15,13 @@ $opcionesMenu = [
     'salidas'     => ['Salidas', 'salidas.php', 'bi-box-arrow-up'],
     'entradas' => ['Entradas', 'entradas.php', 'bi-box-arrow-in-down'],
 ];
+/*agregado por Gerson*/
+// El Supervisor únicamente puede visualizar el Dashboard.
+if (($usuarioMenu['rol'] ?? '') === 'Supervisor') {
+    $opcionesMenu = [
+        'dashboard' => $opcionesMenu['dashboard']
+    ];
+}/*agregado por Gerson*/
 $flash = tomarFlash();
 $clasesAlerta = ['exito' => 'success', 'error' => 'danger'];
 ?>
