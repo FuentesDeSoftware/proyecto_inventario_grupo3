@@ -37,6 +37,7 @@ $productos = $stmtProductos->fetchAll(PDO::FETCH_ASSOC);
 
 // Registrar entrada.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+     requerirPermisoEntradas();    //<--nuevo agregado
     try {
         validarCsrf();
 
@@ -203,6 +204,7 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
         <?php unset($_SESSION['flash']); ?>
     <?php endif; ?>
 
+    <?php if (puedeRegistrarEntradas()): ?>//<-- nuevo agregado y abajo del formulario esta el fin es para ocultar el formulario
     <!-- FORMULARIO DE ENTRADA -->
     <div class="card shadow-sm mb-4">
 
@@ -435,7 +437,7 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
 
         </div>
     </div>
-
+<?php endif; ?> //fin del formulario
     <!-- HISTORIAL -->
     <div class="card shadow-sm" id="historial">
 
@@ -590,9 +592,10 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
                                                 Ver
                                             </a>
 
-                                            <?php if ($entrada['estado'] === 'ACTIVA'): ?>
-                                                <a
-                                                    href="editar_entrada.php?id=<?= (int)$entrada['id'] ?>"
+                                            /*nuevo las primeras 3 lineas de abajo*/
+                                            <?php if ($entrada['estado'] === 'ACTIVA' && puedeRegistrarEntradas()): ?>
+                                            <a
+                                                href="editar_entrada.php?id=<?= (int)$entrada['id'] ?>"
                                                     class="btn btn-sm btn-outline-warning"
                                                     title="Editar entrada"
                                                 >
