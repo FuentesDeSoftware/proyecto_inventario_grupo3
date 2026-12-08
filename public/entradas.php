@@ -204,7 +204,7 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
         <?php unset($_SESSION['flash']); ?>
     <?php endif; ?>
 
-    <?php if (puedeRegistrarEntradas()): ?>//<-- nuevo agregado y abajo del formulario esta el fin es para ocultar el formulario
+    <?php if (puedeRegistrarEntradas()): ?>
     <!-- FORMULARIO DE ENTRADA -->
     <div class="card shadow-sm mb-4">
 
@@ -437,7 +437,7 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
 
         </div>
     </div>
-<?php endif; ?> //fin del formulario
+<?php endif; ?> 
     <!-- HISTORIAL -->
     <div class="card shadow-sm" id="historial">
 
@@ -592,7 +592,7 @@ require_once __DIR__ . '/../app/views/layout_inicio.php';
                                                 Ver
                                             </a>
 
-                                            /*nuevo las primeras 3 lineas de abajo*/
+                                            
                                             <?php if ($entrada['estado'] === 'ACTIVA' && puedeRegistrarEntradas()): ?>
                                             <a
                                                 href="editar_entrada.php?id=<?= (int)$entrada['id'] ?>"
