@@ -59,12 +59,6 @@ Implementación en **PHP puro**, **PDO (MySQL)**, **Bootstrap 5** y **JavaScript
 - **Edición de Entradas (`public/editar_entrada.php`):** permite actualizar entradas activas, aplicando las validaciones correspondientes y ajustando las existencias.
 - **Seguridad y Permisos:** restringe las operaciones según el rol del usuario.
 
-### Roles y permisos
-
-- **Administrador:** puede registrar, consultar y editar entradas.
-- **Despacho:** puede registrar, consultar y editar entradas.
-- **Supervisor:** tiene acceso de solo lectura; puede consultar el historial, utilizar filtros y visualizar los detalles, pero no puede registrar ni editar entradas.
-
 ### Archivos y documentación
 
 - **Lógica del módulo:** `app/core/Entradas.php`
