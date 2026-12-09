@@ -29,3 +29,14 @@ Implementación en **PHP puro**, **PDO (MySQL)**, **Bootstrap 5** y **Chart.js**
 - **Vistas y controladores:** `public/dashboard.php`, `public/reportes.php` y navegación en `app/views/layout_inicio.php`
 - **Manual de usuario (PDF):** [Docs/manual_usuario_dashboard_reportes.pdf](Docs/manual_usuario_dashboard_reportes.pdf)
 
+
+---
+
+## Módulo de Catálogos (Proveedores, Categorías y Productos)
+
+Administración de los catálogos base del inventario. Solo el **Administrador** puede crear, editar, activar y desactivar registros; **Despacho** y **Supervisor** tienen acceso de consulta.
+
+### Archivos y documentación
+- **Vistas y controladores:** `public/proveedores.php`, `public/categorias.php`, `public/productos.php`
+- **Script SQL:** [database/02_catalogos.sql](database/02_catalogos.sql)
+- **Manual de usuario (PDF):** [docs/manual_usuario_proveedores_categorias_productos.pdf](docs/manual_usuario_proveedores_categorias_productos.pdf)
