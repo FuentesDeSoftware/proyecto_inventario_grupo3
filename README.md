@@ -40,3 +40,35 @@ Administración de los catálogos base del inventario. Solo el **Administrador**
 - **Vistas y controladores:** `public/proveedores.php`, `public/categorias.php`, `public/productos.php`
 - **Script SQL:** [database/02_catalogos.sql](database/02_catalogos.sql)
 - **Manual de usuario (PDF):** [docs/manual_usuario_proveedores_categorias_productos.pdf](docs/manual_usuario_proveedores_categorias_productos.pdf)
+
+- ---
+
+## Módulo de Entradas de Inventario
+
+Implementación en **PHP puro**, **PDO (MySQL)**, **Bootstrap 5** y **JavaScript** para el registro y control de los productos que ingresan al inventario de la tienda, mediante compras, abastecimiento o recepción de mercancía de proveedores.
+
+### Funcionalidades incluidas
+
+- **Registro de Entradas (`public/entradas.php`):** permite registrar entradas de productos asociados a un proveedor y número de documento, incluyendo observaciones.
+- **Detalle de Productos:** permite agregar varios productos en una misma entrada, especificando cantidades y precios unitarios.
+- **Cálculo Automático:** calcula los subtotales de cada producto y el total general de la entrada.
+- **Actualización de Existencias:** al registrar una entrada, se incrementan las existencias de los productos correspondientes.
+- **Historial de Entradas:** muestra los registros realizados con información del documento, proveedor, fecha, productos, unidades, total, estado y usuario responsable.
+- **Búsqueda y Filtros:** permite localizar entradas por ID, número de documento o proveedor, además de filtrar por estado y rango de fechas.
+- **Consulta de Entradas (`public/ver_entrada.php`):** permite visualizar los detalles de cada registro.
+- **Edición de Entradas (`public/editar_entrada.php`):** permite actualizar entradas activas, aplicando las validaciones correspondientes y ajustando las existencias.
+- **Seguridad y Permisos:** restringe las operaciones según el rol del usuario.
+
+### Roles y permisos
+
+- **Administrador:** puede registrar, consultar y editar entradas.
+- **Despacho:** puede registrar, consultar y editar entradas.
+- **Supervisor:** tiene acceso de solo lectura; puede consultar el historial, utilizar filtros y visualizar los detalles, pero no puede registrar ni editar entradas.
+
+### Archivos y documentación
+
+- **Lógica del módulo:** `app/core/Entradas.php`
+- **Vistas y controladores:** `public/entradas.php`, `public/ver_entrada.php` y `public/editar_entrada.php`
+- **JavaScript:** `public/assets/js/entradas.js`
+- **Navegación:** `app/views/layout_inicio.php`
+- **Manual de usuario:** `docs/manual_usuario_entradas.pdf`
