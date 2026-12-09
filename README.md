@@ -66,3 +66,44 @@ Implementación en **PHP puro**, **PDO (MySQL)**, **Bootstrap 5** y **JavaScript
 - **JavaScript:** `public/assets/js/entradas.js`
 - **Navegación:** `app/views/layout_inicio.php`
 - **Manual de usuario:** `docs/manual_usuario_entradas.pdf`
+
+---
+
+## Módulo de Salidas de Inventario (Ventas, Retiros de Stock y Bitácora)
+
+Implementación en **PHP puro**, **PDO (MySQL)**, **Bootstrap 5** y **JavaScript** para el registro de los productos que salen del inventario de la tienda. El módulo maneja dos tipos de salida, cada uno en su propia pantalla, y una bitácora que deja constancia de cada operación.
+
+### Funcionalidades incluidas
+
+- **Salida por venta (`public/ventas.php`):**
+  - Carrito con buscador por nombre o código de barras (compatible con lector), cantidades editables y cálculo automático de subtotales y total.
+  - Datos del cliente opcionales: nombre (por defecto "Consumidor Final") y RTN de 14 dígitos.
+  - Pago en **efectivo** (con cálculo del cambio) o **tarjeta**.
+  - ISV del 15 % incluido en el precio y desglosado en el comprobante.
+  - Generación de **ticket de venta** numerado, con opción de impresión (`public/ticket.php`).
+  - Historial de ventas con filtros por número de ticket y rango de fechas.
+- **Salida por retiro de stock (`public/salidas.php`):**
+  - Retiro de unidades por **producto dañado** o **producto devuelto**, con motivo obligatorio.
+  - Confirmación previa que muestra el stock antes y después del retiro.
+  - Acceso directo desde Existencias con el producto preseleccionado.
+  - Historial de retiros con búsqueda por código o nombre y filtros por tipo y rango de fechas.
+- **Actualización de existencias:** cada venta o retiro descuenta el stock del producto dentro de una transacción; si algo falla, no se guarda nada.
+- **Validaciones:** cantidades enteras mayores que cero, stock suficiente, producto activo y efectivo que cubra el total. El precio de venta se toma siempre de la base de datos.
+- **Alertas de stock:** aviso cuando un producto queda agotado o en su stock mínimo.
+- **Bitácora:** pestaña disponible en Ventas y en Salidas que registra cada operación con fecha y hora, usuario, acción y descripción. El detalle muestra los productos afectados con su stock antes y después. Se puede filtrar por usuario y rango de fechas, y sus registros no se pueden editar ni eliminar.
+
+### Roles y permisos
+
+| Acción | Administrador | Despacho | Supervisor |
+|---|:---:|:---:|:---:|
+| Consultar historial de ventas y retiros | Sí | Sí | Sí |
+| Registrar ventas y retiros | Sí | Sí | No |
+| Consultar la bitácora | Sí | No | Sí |
+
+### Archivos y documentación
+
+- **Lógica del módulo:** `app/core/Ventas.php`, `app/core/Inventario.php` y `app/core/Bitacora.php`
+- **Vistas y controladores:** `public/ventas.php`, `public/salidas.php`, `public/ticket.php` y `app/views/bitacora_tabla.php`
+- **JavaScript:** `public/assets/js/ventas.js`, `public/assets/js/salidas.js`, `public/assets/js/ticket.js` y `public/assets/js/bitacora.js`
+- **Scripts SQL:** [database/03_salidas.sql](database/03_salidas.sql), [database/04_ventas.sql](database/04_ventas.sql) y [database/05_bitacora.sql](database/05_bitacora.sql)
+- **Manual de usuario (PDF):** [docs/manual_usuario_ventas_salidas.pdf](docs/manual_usuario_ventas_salidas.pdf)
